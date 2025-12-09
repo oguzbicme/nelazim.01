@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hizmetler | nelazim.com</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366f1",
+                        secondary: "#4f46e5",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 font-sans min-h-screen">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold text-primary">nelazim.com</a>
+
+            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                Google ile giriş yap
+            </button>
+        </div>
+    </header>
+
+    <!-- SAYFA BAŞLIĞI -->
+    <section class="max-w-6xl mx-auto mt-10 px-4">
+        <h1 class="text-3xl font-bold mb-4">Hizmetler</h1>
+
+        <div class="flex gap-2 mt-4">
+            <input type="text" placeholder="Hizmet ara..."
+                class="flex-grow px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary outline-none" />
+
+            <button class="bg-primary text-white px-6 py-3 rounded-xl hover:bg-secondary transition">
+                Ara
+            </button>
+        </div>
+    </section>
+
+    <!-- FİLTRELER -->
+    <section class="max-w-6xl mx-auto mt-6 px-4">
+        <div class="flex gap-3 flex-wrap">
+
+            <button class="px-4 py-2 rounded-full bg-primary text-white hover:bg-secondary transition">
+                Tümü
+            </button>
+
+            <button class="px-4 py-2 rounded-full bg-white shadow hover:bg-gray-100 transition">
+                Temizlik
+            </button>
+
+            <button class="px-4 py-2 rounded-full bg-white shadow hover:bg-gray-100 transition">
+                Tamir & Usta
+            </button>
+
+            <button class="px-4 py-2 rounded-full bg-white shadow hover:bg-gray-100 transition">
+                Nakliye
+            </button>
+
+            <button class="px-4 py-2 rounded-full bg-white shadow hover:bg-gray-100 transition">
+                Montaj
+            </button>
+
+        </div>
+    </section>
+
+    <!-- HİZMET LİSTELEME -->
+    <section class="max-w-6xl mx-auto mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4 pb-20">
+
+        <!-- Kart 1 -->
+        <div class="bg-white shadow-md rounded-2xl p-4 hover:shadow-xl transition cursor-pointer">
+            <img src="https://via.placeholder.com/400x230" class="rounded-xl mb-3" />
+            <h3 class="text-lg font-bold">Ev Temizliği</h3>
+            <p class="text-gray-600 text-sm mb-2">Profesyonel ekip ile derin temizlik.</p>
+
+            <div class="flex items-center gap-2 mt-2">
+                ⭐⭐⭐⭐⭐ <span class="text-gray-600 text-sm">(124)</span>
+            </div>
+
+            <button class="bg-primary text-white px-4 py-2 rounded-lg mt-4 w-full hover:bg-secondary transition">
+                İncele
+            </button>
+        </div>
+
+        <!-- Kart 2 -->
+        <div class="bg-white shadow-md rounded-2xl p-4 hover:shadow-xl transition cursor-pointer">
+            <img src="https://via.placeholder.com/400x230" class="rounded-xl mb-3" />
+            <h3 class="text-lg font-bold">Bilgisayar Tamiri</h3>
+            <p class="text-gray-600 text-sm mb-2">Aynı gün içinde tamir hizmeti.</p>
+
+            <div class="flex items-center gap-2 mt-2">
+                ⭐⭐⭐⭐☆ <span class="text-gray-600 text-sm">(89)</span>
+            </div>
+
+            <button class="bg-primary text-white px-4 py-2 rounded-lg mt-4 w-full hover:bg-secondary transition">
+                İncele
+            </button>
+        </div>
+
+        <!-- Kart 3 -->
+        <div class="bg-white shadow-md rounded-2xl p-4 hover:shadow-xl transition cursor-pointer">
+            <img src="https://via.placeholder.com/400x230" class="rounded-xl mb-3" />
+            <h3 class="text-lg font-bold">Usta Çağır</h3>
+            <p class="text-gray-600 text-sm mb-2">Elektrikçi, tesisatçı, marangoz ve daha fazlası.</p>
+
+            <div class="flex items-center gap-2 mt-2">
+                ⭐⭐⭐⭐⭐ <span class="text-gray-600 text-sm">(203)</span>
+            </div>
+
+            <button class="bg-primary text-white px-4 py-2 rounded-lg mt-4 w-full hover:bg-secondary transition">
+                İncele
+            </button>
+        </div>
+
+    </section>
+
+</body>
+</html>

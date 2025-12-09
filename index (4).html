@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nelazim.com</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Özel Tailwind Ayarları -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366f1",
+                        secondary: "#4f46e5",
+                        soft: "#f1f5f9",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-soft min-h-screen font-sans">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
+            <h1 class="text-2xl font-bold text-primary">nelazim.com</h1>
+
+            <button id="signinBtn"
+                class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                Google ile giriş yap
+            </button>
+        </div>
+    </header>
+
+    <!-- ARAMA BÖLÜMÜ -->
+    <section class="max-w-5xl mx-auto mt-10 text-center">
+        <h2 class="text-3xl font-bold mb-4">Ne lazımsa buradan bulun</h2>
+
+        <div class="flex gap-2 justify-center mt-6">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Ara..."
+                class="w-80 px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-primary outline-none"
+            />
+
+            <button id="searchBtn"
+                class="bg-primary text-white px-6 py-3 rounded-xl hover:bg-secondary transition">
+                Ara
+            </button>
+        </div>
+
+        <p id="searchOutput" class="mt-4 text-gray-700"></p>
+    </section>
+
+    <!-- KATEGORİ KARTLARI -->
+    <section class="max-w-5xl mx-auto mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+        
+        <div class="bg-white p-6 shadow-md rounded-2xl cursor-pointer hover:shadow-xl transition category-card"
+            data-category="Hizmetler">
+            <h3 class="text-xl font-semibold mb-2">Hizmetler</h3>
+            <p class="text-gray-600">Tadilat, temizlik, tamir ve çok daha fazlası.</p>
+        </div>
+
+        <div class="bg-white p-6 shadow-md rounded-2xl cursor-pointer hover:shadow-xl transition category-card"
+            data-category="Ürünler">
+            <h3 class="text-xl font-semibold mb-2">Ürünler</h3>
+            <p class="text-gray-600">Teknoloji, giyim, ev eşyaları ve daha fazlası.</p>
+        </div>
+
+        <div class="bg-white p-6 shadow-md rounded-2xl cursor-pointer hover:shadow-xl transition category-card"
+            data-category="Uzmanlar">
+            <h3 class="text-xl font-semibold mb-2">Uzmanlar</h3>
+            <p class="text-gray-600">Alanında uzman kişiler.</p>
+        </div>
+
+    </section>
+
+    <!-- YORUM ASİSTANI -->
+    <section class="max-w-5xl mx-auto mt-16 p-4">
+        <div class="bg-white p-6 rounded-2xl shadow-md">
+            <h2 class="text-2xl font-bold mb-3">Yorum Asistanı</h2>
+            <p class="text-gray-600 mb-6">
+                Ürün ve hizmet yorumlarınıza yapay zeka ile otomatik yanıtlar oluşturun.
+            </p>
+
+            <div class="flex items-center justify-between">
+                <span class="text-lg font-medium">Otomatik yanıtları etkinleştir</span>
+
+                <button id="aiToggle"
+                    class="w-16 h-8 bg-gray-300 rounded-full p-1 flex items-center transition relative">
+                    <div id="toggleCircle"
+                        class="w-6 h-6 bg-white rounded-full shadow-md transition"></div>
+                </button>
+            </div>
+
+            <p id="aiStatus" class="mt-4 text-gray-700">❌ Yorum asistanı şu anda kapalı.</p>
+        </div>
+    </section>
+
+    <!-- GRAFİK BÖLÜMÜ -->
+    <section class="max-w-5xl mx-auto mt-16 p-4">
+        <div class="bg-white p-6 rounded-2xl shadow-md">
+
+            <h2 class="text-2xl font-bold mb-3">Performans Analizi</h2>
+            <p class="text-gray-600 mb-6">Son 7 günün satış ve yorum verileri.</p>
+
+            <canvas id="chart" height="150"></canvas>
+
+        </div>
+    </section>
+
+    <!-- ÖNE ÇIKAN HİZMETLER / ÜRÜNLER -->
+    <section class="max-w-5xl mx-auto mt-16 p-4">
+        <h2 class="text-2xl font-bold mb-6">Öne Çıkan Hizmetler</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <div class="bg-white shadow-md rounded-2xl p-4 hover:shadow-xl transition">
+                <img src="https://via.placeholder.com/300x180" class="rounded-lg mb-3" />
+                <h3 class="text-lg font-semibold">Ev Temizliği</h3>
+                <p class="text-gray-600 text-sm mb-2">Profesyonel temizlik ekibi.</p>
+                <button class="bg-primary text-white px-4 py-2 rounded-lg mt-2 w-full hover:bg-secondary transition">
+                    İncele
+                </button>
+            </div>
+
+            <div class="bg-white shadow-md rounded-2xl p-4 hover:shadow-xl transition">
+                <img src="https://via.placeholder.com/300x180" class="rounded-lg mb-3" />
+                <h3 class="text-lg font-semibold">Bilgisayar Tamiri</h3>
+                <p class="text-gray-600 text-sm mb-2">Aynı gün teslim.</p>
+                <button class="bg-primary text-white px-4 py-2 rounded-lg mt-2 w-full hover:bg-secondary transition">
+                    İncele
+                </button>
+            </div>
+
+            <div class="bg-white shadow-md rounded-2xl p-4 hover:shadow-xl transition">
+                <img src="https://via.placeholder.com/300x180" class="rounded-lg mb-3" />
+                <h3 class="text-lg font-semibold">Usta Çağır</h3>
+                <p class="text-gray-600 text-sm mb-2">Elektrikçi, tesisatçı, marangoz.</p>
+                <button class="bg-primary text-white px-4 py-2 rounded-lg mt-2 w-full hover:bg-secondary transition">
+                    İncele
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Arama çalışır
+        document.getElementById("searchBtn").addEventListener("click", function () {
+            const query = document.getElementById("searchInput").value.trim();
+            const output = document.getElementById("searchOutput");
+
+            output.textContent = query
+                ? `"${query}" için sonuçlar hazırlanıyor...`
+                : "Lütfen bir şey yazın.";
+        });
+
+        // Google giriş simülasyonu
+        document.getElementById("signinBtn").addEventListener("click", () => {
+            alert("Google giriş sistemi daha sonra eklenecek.");
+        });
+
+        // Kategori kartları tıklandığında
+        document.querySelectorAll(".category-card").forEach(card => {
+            card.addEventListener("click", () => {
+                const kategori = card.getAttribute("data-category");
+                alert(kategori + " sayfasına yönlendiriliyorsunuz...");
+            });
+        });
+
+        // Toggle (Yorum Asistanı)
+        let aiEnabled = false;
+        const aiToggle = document.getElementById("aiToggle");
+        const toggleCircle = document.getElementById("toggleCircle");
+        const aiStatus = document.getElementById("aiStatus");
+
+        aiToggle.addEventListener("click", () => {
+            aiEnabled = !aiEnabled;
+
+            if (aiEnabled) {
+                aiToggle.classList.add("bg-primary");
+                aiToggle.classList.remove("bg-gray-300");
+                toggleCircle.classList.add("translate-x-8");
+                aiStatus.textContent = "✅ Yorum asistanı aktif. Otomatik yanıt verilecek.";
+            } else {
+                aiToggle.classList.remove("bg-primary");
+                aiToggle.classList.add("bg-gray-300");
+                toggleCircle.classList.remove("translate-x-8");
+                aiStatus.textContent = "❌ Yorum asistanı şu anda kapalı.";
+            }
+        });
+
+        // Grafik oluştur
+        const ctx = document.getElementById('chart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"],
+                datasets: [
+                    {
+                        label: "Satışlar",
+                        data: [12, 19, 14, 22, 30, 28, 25],
+                        borderColor: "#6366f1",
+                        backgroundColor: "rgba(99,102,241,0.2)",
+                        tension: 0.4,
+                        borderWidth: 3
+                    },
+                    {
+                        label: "Yorumlar",
+                        data: [5, 9, 7, 12, 14, 10, 9],
+                        borderColor: "#10b981",
+                        backgroundColor: "rgba(16,185,129,0.2)",
+                        tension: 0.4,
+                        borderWidth: 3
+                    }
+                ]
+            },
+            options: { responsive: true }
+        });
+    </script>
+
+</body>
+</html>

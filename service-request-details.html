@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hizmet Talebi Detayı | nelazim.com</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366f1",
+                        secondary: "#4f46e5",
+                        soft: "#f1f5f9",
+                        success: "#16a34a"
+                    },
+                    fontFamily: { sans: ["Inter", "sans-serif"] }
+                }
+            }
+        };
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 min-h-screen font-sans">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow p-4 sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <a href="customer-profile.html" class="text-primary text-2xl font-bold">nelazim.com</a>
+
+            <button class="px-4 py-2 bg-primary text-white rounded-xl hover:bg-secondary transition">
+                Çıkış Yap
+            </button>
+        </div>
+    </header>
+
+    <!-- BAŞLIK -->
+    <section class="max-w-5xl mx-auto px-4 mt-10">
+        <h1 class="text-3xl font-bold mb-2">Hizmet Talebi Detayı</h1>
+        <p class="text-gray-600">Talep No: #HT-55219</p>
+    </section>
+
+    <!-- TALEP DURUMU -->
+    <section class="max-w-5xl mx-auto px-4 mt-6">
+        <div class="bg-white p-6 rounded-2xl shadow-md">
+
+            <p class="text-lg font-semibold mb-2">Talep Durumu:</p>
+
+            <div class="flex items-center gap-3 text-success text-xl font-bold">
+                ✔ Hizmet Tamamlandı
+            </div>
+
+            <p class="text-gray-600 mt-2">Hizmet 2 gün önce başarıyla tamamlandı.</p>
+        </div>
+    </section>
+
+    <!-- HİZMET BİLGİSİ -->
+    <section class="max-w-5xl mx-auto px-4 mt-6">
+        <div class="bg-white p-6 rounded-2xl shadow-md">
+
+            <h2 class="text-xl font-bold mb-3">Ev Temizliği</h2>
+
+            <p class="text-gray-700 leading-relaxed mb-4">
+                2+1 ev için detaylı temizlik hizmeti. Mutfak, salon, oda, camlar ve banyo dahil.
+            </p>
+
+            <p class="text-gray-900 font-semibold">Tahmini Fiyat: ₺450</p>
+        </div>
+    </section>
+
+    <!-- UZMAN BİLGİSİ -->
+    <section class="max-w-5xl mx-auto px-4 mt-6">
+        <div class="bg-white p-6 rounded-2xl shadow-md flex gap-4 items-center">
+
+            <img src="https://via.placeholder.com/120"
+                class="w-20 h-20 rounded-full shadow-md" />
+
+            <div>
+                <p class="text-lg font-bold">Ayşe Demir</p>
+                <p class="text-gray-600 text-sm">Profesyonel Temizlik Uzmanı • 5 Yıl Deneyim</p>
+
+                <div class="flex items-center gap-2 text-yellow-500 text-lg mt-1">
+                    ⭐⭐⭐⭐⭐ <span class="text-gray-600 text-sm">(89 değerlendirme)</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- BUTONLAR -->
+    <section class="max-w-5xl mx-auto px-4 mt-6">
+        <div class="flex flex-wrap gap-4">
+
+            <button class="px-6 py-3 bg-primary text-white rounded-xl hover:bg-secondary transition flex-grow">
+                Uzmanı Ara
+            </button>
+
+            <button class="px-6 py-3 bg-white border rounded-xl hover:bg-gray-100 transition flex-grow">
+                Mesaj Gönder
+            </button>
+
+        </div>
+    </section>
+
+    <!-- HARİTA ALANI (Mock) -->
+    <section class="max-w-5xl mx-auto px-4 mt-10">
+        <div class="bg-white p-6 rounded-2xl shadow-md">
+            <h2 class="text-xl font-bold mb-4">Hizmet Konumu</h2>
+
+            <div class="w-full h-64 bg-gray-300 rounded-xl flex items-center justify-center text-gray-600">
+                Harita görüntüsü burada (simülasyon)
+            </div>
+        </div>
+    </section>
+
+    <!-- DEĞERLENDİRME -->
+    <section class="max-w-5xl mx-auto px-4 mt-10 pb-20">
+        <div class="bg-white p-6 rounded-2xl shadow-md">
+
+            <h2 class="text-xl font-bold mb-3">Hizmeti Değerlendir</h2>
+
+            <!-- Yıldız Sistemi -->
+            <div class="flex gap-2 text-3xl text-gray-400 mb-4 cursor-pointer" id="stars">
+                ★ ★ ★ ★ ★
+            </div>
+
+            <textarea id="reviewText" rows="3"
+                class="w-full rounded-xl border border-gray-300 p-3 outline-none focus:ring-primary focus:ring-2"
+                placeholder="Hizmet hakkında deneyiminizi yazın..."></textarea>
+
+            <button onclick="sendReview()"
+                class="bg-primary text-white px-6 py-3 rounded-xl w-full mt-4 hover:bg-secondary transition">
+                Değerlendirmeyi Gönder
+            </button>
+
+        </div>
+    </section>
+
+    <!-- JS -->
+    <script>
+        /* Yıldız puanlama */
+        const stars = document.getElementById("stars").children;
+        let rating = 0;
+
+        [...stars].forEach((star, index) => {
+            star.onclick = () => {
+                rating = index + 1;
+                [...stars].forEach((s, i) => {
+                    s.style.color = i < rating ? "#facc15" : "lightgray";
+                });
+            };
+        });
+
+        /* Değerlendirme gönderme */
+        function sendReview() {
+            const text = document.getElementById("reviewText").value.trim();
+
+            if (!rating) {
+                alert("Lütfen bir yıldız puanı seçin.");
+                return;
+            }
+
+            if (!text) {
+                alert("Lütfen bir yorum yazın.");
+                return;
+            }
+
+            alert(
+                "🎉 Değerlendirmeniz başarıyla gönderildi!\n\n" +
+                "Puan: " + rating + " yıldız\n" +
+                "Yorum: " + text
+            );
+        }
+    </script>
+
+</body>
+</html>

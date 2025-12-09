@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kayıt Ol | nelazim.com</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366f1",
+                        secondary: "#4f46e5",
+                        soft: "#f1f5f9"
+                    },
+                    fontFamily: { sans: ["Inter", "sans-serif"] }
+                }
+            }
+        };
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="bg-gray-100 font-sans min-h-screen flex items-center justify-center">
+
+    <div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-lg">
+
+        <h1 class="text-3xl font-bold text-center mb-6 text-primary">
+            nelazim.com
+        </h1>
+
+        <h2 class="text-xl font-semibold mb-4 text-center">
+            Kayıt Ol
+        </h2>
+
+        <!-- Ad Soyad -->
+        <label class="block mb-4">
+            <span class="font-semibold">Ad Soyad</span>
+            <input id="fullname" type="text"
+                class="w-full mt-2 px-4 py-3 rounded-xl border border-gray-300 outline-none focus:ring-primary focus:ring-2"
+                placeholder="Ad Soyad" />
+        </label>
+
+        <!-- E-posta -->
+        <label class="block mb-4">
+            <span class="font-semibold">E-posta</span>
+            <input id="email" type="email"
+                class="w-full mt-2 px-4 py-3 rounded-xl border border-gray-300 outline-none focus:ring-primary focus:ring-2"
+                placeholder="ornek@mail.com" />
+        </label>
+
+        <!-- Şifre -->
+        <label class="block mb-4">
+            <span class="font-semibold">Şifre</span>
+            <input id="password" type="password"
+                class="w-full mt-2 px-4 py-3 rounded-xl border border-gray-300 outline-none focus:ring-primary focus:ring-2"
+                placeholder="Şifre" />
+        </label>
+
+        <!-- Şifre Tekrar -->
+        <label class="block mb-4">
+            <span class="font-semibold">Şifre (Tekrar)</span>
+            <input id="password2" type="password"
+                class="w-full mt-2 px-4 py-3 rounded-xl border border-gray-300 outline-none focus:ring-primary focus:ring-2"
+                placeholder="Şifreyi tekrar girin" />
+        </label>
+
+        <!-- Sözleşme -->
+        <label class="flex items-center gap-2 mb-4 cursor-pointer">
+            <input id="terms" type="checkbox" class="w-4 h-4" />
+            <span class="text-gray-700 text-sm">
+                Kullanıcı sözleşmesini kabul ediyorum
+            </span>
+        </label>
+
+        <!-- Kayıt Ol -->
+        <button id="registerBtn"
+            class="w-full bg-primary text-white py-3 rounded-xl font-semibold hover:bg-secondary transition">
+            Kayıt Ol
+        </button>
+
+        <!-- Giriş bağlantısı -->
+        <p class="text-center mt-6 text-gray-700">
+            Zaten hesabın var mı?
+            <a href="login.html" class="text-primary hover:underline font-semibold">
+                Giriş Yap
+            </a>
+        </p>
+    </div>
+
+    <!-- JS -->
+    <script>
+        document.getElementById("registerBtn").onclick = () => {
+
+            const fullname = document.getElementById("fullname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const pass1 = document.getElementById("password").value.trim();
+            const pass2 = document.getElementById("password2").value.trim();
+            const terms = document.getElementById("terms").checked;
+
+            if (!fullname || !email || !pass1 || !pass2) {
+                alert("Lütfen tüm alanları doldurun.");
+                return;
+            }
+
+            if (pass1 !== pass2) {
+                alert("Girdiğiniz şifreler eşleşmiyor!");
+                return;
+            }
+
+            if (!terms) {
+                alert("Devam etmek için kullanıcı sözleşmesini kabul etmelisiniz.");
+                return;
+            }
+
+            alert("🎉 Kayıt başarılı! Giriş sayfasına yönlendiriliyorsunuz...");
+            window.location.href = "login.html";
+        };
+    </script>
+
+</body>
+</html>

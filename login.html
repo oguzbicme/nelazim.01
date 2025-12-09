@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giriş Yap | nelazim.com</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366f1",
+                        secondary: "#4f46e5",
+                        soft: "#f1f5f9"
+                    },
+                    fontFamily: { sans: ["Inter", "sans-serif"] }
+                }
+            }
+        };
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body class="bg-gray-100 font-sans min-h-screen flex items-center justify-center">
+
+    <div class="bg-white w-full max-w-md p-8 rounded-2xl shadow-lg">
+
+        <h1 class="text-3xl font-bold text-center mb-6 text-primary">
+            nelazim.com
+        </h1>
+
+        <h2 class="text-xl font-semibold mb-4 text-center">
+            Giriş Yap
+        </h2>
+
+        <!-- Email -->
+        <label class="block mb-4">
+            <span class="font-semibold">E-posta</span>
+            <input id="email" type="email"
+                class="w-full mt-2 px-4 py-3 rounded-xl border border-gray-300 focus:ring-primary focus:ring-2 outline-none"
+                placeholder="ornek@mail.com" />
+        </label>
+
+        <!-- Şifre -->
+        <label class="block mb-4">
+            <span class="font-semibold">Şifre</span>
+            <input id="password" type="password"
+                class="w-full mt-2 px-4 py-3 rounded-xl border border-gray-300 focus:ring-primary focus:ring-2 outline-none"
+                placeholder="Şifre" />
+        </label>
+
+        <!-- Beni hatırla -->
+        <label class="flex items-center gap-2 mb-4 cursor-pointer">
+            <input type="checkbox" id="remember" class="w-4 h-4">
+            <span class="text-gray-700">Beni hatırla</span>
+        </label>
+
+        <!-- Giriş Butonu -->
+        <button id="loginBtn"
+            class="w-full bg-primary text-white py-3 rounded-xl font-semibold hover:bg-secondary transition">
+            Giriş Yap
+        </button>
+
+        <!-- Şifre Hatırlatma -->
+        <p class="text-center mt-4">
+            <a href="reset-password.html" class="text-primary hover:underline">
+                Şifremi unuttum
+            </a>
+        </p>
+
+        <!-- Ayraç -->
+        <div class="flex items-center mt-6 mb-4">
+            <div class="flex-1 h-px bg-gray-300"></div>
+            <span class="px-3 text-gray-500 text-sm">veya</span>
+            <div class="flex-1 h-px bg-gray-300"></div>
+        </div>
+
+        <!-- Google ile giriş -->
+        <button
+            class="w-full bg-white border py-3 rounded-xl flex items-center justify-center gap-3 hover:bg-gray-50 transition">
+            <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-6 h-6" />
+            <span class="font-medium">Google ile Giriş Yap</span>
+        </button>
+
+        <!-- Hesabın yok mu -->
+        <p class="text-center mt-6">
+            Hesabın yok mu?
+            <a href="register.html" class="text-primary hover:underline font-semibold">
+                Kayıt Ol
+            </a>
+        </p>
+
+    </div>
+
+    <!-- JS -->
+    <script>
+        document.getElementById("loginBtn").onclick = () => {
+            const email = document.getElementById("email").value.trim();
+            const pass = document.getElementById("password").value.trim();
+
+            if (!email || !pass) {
+                alert("Lütfen tüm alanları doldurun.");
+                return;
+            }
+
+            alert("Giriş başarılı! 🎉");
+            window.location.href = "index.html"; // Simülasyon olarak anasayfaya yönlendirir
+        };
+    </script>
+
+</body>
+</html>

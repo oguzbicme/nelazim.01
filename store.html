@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mağaza | nelazim.com</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#6366f1",
+                        secondary: "#4f46e5",
+                        soft: "#f1f5f9",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="index.html" class="text-2xl font-bold text-primary">nelazim.com</a>
+
+            <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                Giriş Yap
+            </button>
+        </div>
+    </header>
+
+    <!-- MAĞAZA KAPAK FOTO -->
+    <div class="w-full h-48 bg-gray-300">
+        <img src="https://via.placeholder.com/1200x300" class="w-full h-full object-cover" />
+    </div>
+
+    <!-- MAĞAZA BİLGİLERİ -->
+    <section class="max-w-6xl mx-auto px-4">
+        <div class="bg-white p-6 rounded-2xl shadow-md mt-[-50px] relative z-10">
+
+            <div class="flex items-center gap-4">
+                <img src="https://via.placeholder.com/120" class="w-24 h-24 rounded-full shadow-md" />
+
+                <div>
+                    <h1 class="text-2xl font-bold">TeknoDükkan</h1>
+                    <div class="flex items-center gap-1 text-yellow-500 text-lg">
+                        ⭐⭐⭐⭐⭐ <span class="text-gray-600 text-sm">(324 değerlendirme)</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-gray-700 mt-4">
+                Teknoloji ürünlerinde uzmanlaşmış mağaza. 10 yıllık tecrübe ile kaliteli ve güvenilir hizmet sunuyoruz.
+            </p>
+
+            <div class="flex gap-3 mt-5">
+                <button class="px-5 py-2 bg-primary text-white rounded-xl hover:bg-secondary transition">
+                    Mesaj Gönder
+                </button>
+                <button class="px-5 py-2 bg-white border rounded-xl hover:bg-gray-100 transition">
+                    Takip Et
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MENÜ: Ürünler / Hizmetler / Yorumlar -->
+    <section class="max-w-6xl mx-auto px-4 mt-8">
+        <div class="flex gap-4 border-b pb-2">
+
+            <button id="btnProducts" class="pb-2 text-primary font-semibold border-b-2 border-primary">
+                Ürünler
+            </button>
+
+            <button id="btnServices" class="pb-2 text-gray-600 hover:text-primary transition">
+                Hizmetler
+            </button>
+
+            <button id="btnReviews" class="pb-2 text-gray-600 hover:text-primary transition">
+                Yorumlar
+            </button>
+
+        </div>
+    </section>
+
+    <!-- İÇERİK ALANLARI -->
+
+    <!-- ÜRÜNLER -->
+    <section id="productsSection" class="max-w-6xl mx-auto px-4 mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div class="bg-white shadow-md rounded-2xl p-4 hover:shadow-xl transition">
+            <img src="https://via.placeholder.com/400x230" class="rounded-xl mb-3" />
+            <h3 class="text-lg font-bold">Kablosuz Klavye</h3>
+            <p class="text-gray-600 text-sm mb-2">Sessiz tuş, uzun pil ömrü.</p>
+            <div class="text-gray-900 font-semibold mb-3">₺499</div>
+            <button class="bg-primary text-white px-4 py-2 rounded-lg w-full hover:bg-secondary transition">
+                İncele
+            </button>
+        </div>
+
+        <div class="bg-white shadow-md rounded-2xl p-4 hover:shadow-xl transition">
+            <img src="https://via.placeholder.com/400x230" class="rounded-xl mb-3" />
+            <h3 class="text-lg font-bold">Gaming Mouse</h3>
+            <p class="text-gray-600 text-sm mb-2">RGB ışık, 7200 DPI.</p>
+            <div class="text-gray-900 font-semibold mb-3">₺399</div>
+            <button class="bg-primary text-white px-4 py-2 rounded-lg w-full hover:bg-secondary transition">
+                İncele
+            </button>
+        </div>
+
+        <div class="bg-white shadow-md rounded-2xl p-4 hover:shadow-xl transition">
+            <img src="https://via.placeholder.com/400x230" class="rounded-xl mb-3" />
+            <h3 class="text-lg font-bold">USB-C Şarj Kablosu</h3>
+            <p class="text-gray-600 text-sm mb-2">Hızlı şarj uyumlu.</p>
+            <div class="text-gray-900 font-semibold mb-3">₺129</div>
+            <button class="bg-primary text-white px-4 py-2 rounded-lg w-full hover:bg-secondary transition">
+                İncele
+            </button>
+        </div>
+
+    </section>
+
+    <!-- HİZMETLER -->
+    <section id="servicesSection" class="max-w-6xl mx-auto px-4 mt-8 hidden">
+        <div class="bg-white shadow-md rounded-2xl p-6">
+            <h3 class="text-xl font-bold mb-3">Mağaza Hizmetleri</h3>
+            <p class="text-gray-600">Bu mağazanın henüz hizmet kaydı bulunmamaktadır.</p>
+        </div>
+    </section>
+
+    <!-- YORUMLAR -->
+    <section id="reviewsSection" class="max-w-6xl mx-auto px-4 mt-8 hidden">
+
+        <div class="bg-white shadow-md rounded-2xl p-6">
+            <h3 class="text-xl font-bold mb-4">Müşteri Yorumları</h3>
+
+            <div class="mb-6">
+                <p class="font-semibold">Ayşe K.</p>
+                <p class="text-yellow-500 text-lg">⭐⭐⭐⭐⭐</p>
+                <p class="text-gray-700 mt-1">"Ürünler tam açıklamasında belirtildiği gibiydi, çok memnun kaldım."</p>
+            </div>
+
+            <div class="mb-6">
+                <p class="font-semibold">Berk E.</p>
+                <p class="text-yellow-500 text-lg">⭐⭐⭐⭐☆</p>
+                <p class="text-gray-700 mt-1">"Kargo hızlıydı, paketleme biraz daha iyi olabilirdi."</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- JS -->
+    <script>
+        const btnProducts = document.getElementById("btnProducts");
+        const btnServices = document.getElementById("btnServices");
+        const btnReviews = document.getElementById("btnReviews");
+
+        const productsSection = document.getElementById("productsSection");
+        const servicesSection = document.getElementById("servicesSection");
+        const reviewsSection = document.getElementById("reviewsSection");
+
+        function resetTabs() {
+            btnProducts.classList.remove("text-primary", "border-primary", "font-semibold");
+            btnProducts.classList.add("text-gray-600");
+
+            btnServices.classList.remove("text-primary", "border-primary", "font-semibold");
+            btnServices.classList.add("text-gray-600");
+
+            btnReviews.classList.remove("text-primary", "border-primary", "font-semibold");
+            btnReviews.classList.add("text-gray-600");
+        }
+
+        btnProducts.onclick = () => {
+            resetTabs();
+            btnProducts.classList.add("text-primary", "border-b-2", "border-primary", "font-semibold");
+
+            productsSection.classList.remove("hidden");
+            servicesSection.classList.add("hidden");
+            reviewsSection.classList.add("hidden");
+        };
+
+        btnServices.onclick = () => {
+            resetTabs();
+            btnServices.classList.add("text-primary", "border-b-2", "border-primary", "font-semibold");
+
+            productsSection.classList.add("hidden");
+            servicesSection.classList.remove("hidden");
+            reviewsSection.classList.add("hidden");
+        };
+
+        btnReviews.onclick = () => {
+            resetTabs();
+            btnReviews.classList.add("text-primary", "border-b-2", "border-primary", "font-semibold");
+
+            productsSection.classList.add("hidden");
+            servicesSection.classList.add("hidden");
+            reviewsSection.classList.remove("hidden");
+        };
+    </script>
+
+</body>
+</html>
